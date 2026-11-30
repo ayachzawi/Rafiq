@@ -48,6 +48,8 @@ class RafiqViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var liveModels by mutableStateOf<List<String>>(emptyList())
         private set
+    /** Frames per second of the 3D world, for the evaluation report. */
+    var worldFps by mutableStateOf(0f)
 
     // ---- levels read every frame by the companion drawing (written from audio threads) ----
     @Volatile var levelIn = 0f
@@ -219,10 +221,11 @@ class RafiqViewModel(app: Application) : AndroidViewModel(app) {
         val secs = elapsedMs / 1000
         val lat = avgLatencyMs?.let { "%.2f ث".format(it / 1000.0) } ?: "غير مقاس"
         return buildString {
-            appendLine("نتائج اختبار صوت رفيق (تطبيق أندرويد)")
+            appendLine("نتائج اختبار رفيق (تطبيق أندرويد ${com.ayach.rafiq.BuildConfig.VERSION_NAME})")
             appendLine("النموذج: ${prefs.model} — الصوت: ${prefs.voice}")
             appendLine("مدة آخر جلسة: ${secs / 60}:${"%02d".format(secs % 60)} — التكلفة التقديرية: \$${"%.4f".format(costUsd)} — متوسط التأخير التقريبي: $lat")
             appendLine("رموز الصوت (داخل/خارج): $usageInAudio / $usageOutAudio")
+            appendLine("العالم: ${if (prefs.use3d) "ثلاثي الأبعاد — ${worldFps.toInt()} إطار/ثانية" else "ثنائي الأبعاد"} — الجهاز: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
             criteria.forEach { (id, title) ->
                 val s = prefs.score(id)
                 appendLine("- $title: ${if (s == 0) "—" else s}/5")

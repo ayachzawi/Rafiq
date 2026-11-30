@@ -27,6 +27,10 @@ class Prefs(context: Context) {
         get() = sp.getString("persona", DEFAULT_PERSONA) ?: DEFAULT_PERSONA
         set(v) = sp.edit().putString("persona", v).apply()
 
+    var use3d: Boolean
+        get() = sp.getBoolean("use3d", true)
+        set(v) = sp.edit().putBoolean("use3d", v).apply()
+
     var notes: String
         get() = sp.getString("notes", "") ?: ""
         set(v) = sp.edit().putString("notes", v).apply()

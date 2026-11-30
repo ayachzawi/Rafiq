@@ -12,8 +12,21 @@ android {
         applicationId = "com.ayach.rafiq"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+        // Filament ships native code; phones are arm (keeps the APK small)
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+    }
+
+    // Test builds share one committed dev key so each new APK installs over the previous one.
+    // Not used for Play releases (those get a private upload key).
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("dev-signing.jks")
+            storePassword = "rafiqdev"
+            keyAlias = "rafiqdev"
+            keyPassword = "rafiqdev"
+        }
     }
 
     buildTypes {
@@ -23,18 +36,18 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2025.08.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.05.01")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
@@ -46,4 +59,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // 3D world. 4.18.0 is the newest SceneView that builds on AGP 8 / compileSdk 36 (see decisions-log)
+    implementation("io.github.sceneview:sceneview:4.18.0")
 }

@@ -45,6 +45,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import android.view.HapticFeedbackConstants
+import com.ayach.rafiq.ui.world.RafiqWorld
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -75,7 +78,18 @@ fun HomeScreen(vm: RafiqViewModel, onTalk: () -> Unit, onSettings: () -> Unit, o
                 Spacer(Modifier.size(8.dp))
                 TopPill("الإعدادات", onSettings)
             }
-            Companion(mood = vm::mood, levels = { vm.levelIn to vm.levelOut }, modifier = Modifier.padding(top = 8.dp))
+            if (vm.prefs.use3d) {
+                val view = LocalView.current
+                RafiqWorld(
+                    mood = vm::mood,
+                    levels = { vm.levelIn to vm.levelOut },
+                    onPoke = { view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK) },
+                    onFps = { vm.worldFps = it },
+                    modifier = Modifier.fillMaxWidth().height(320.dp).padding(top = 4.dp),
+                )
+            } else {
+                Companion(mood = vm::mood, levels = { vm.levelIn to vm.levelOut }, modifier = Modifier.padding(top = 8.dp))
+            }
             StatusPill(vm.status, vm.statusIsError, Modifier.align(Alignment.CenterHorizontally).padding(horizontal = Margin))
             Spacer(Modifier.height(14.dp))
             CloudEdge()
@@ -229,6 +243,26 @@ fun SettingsScreen(vm: RafiqViewModel, onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().clickable { model = m; p.model = m }.padding(vertical = 10.dp),
                 )
             }
+        }
+        Spacer(Modifier.height(Margin))
+        SectionCard("عالم رفيق") {
+            var use3d by remember { mutableStateOf(p.use3d) }
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(true to "ثلاثي الأبعاد", false to "ثنائي الأبعاد (أخف)").forEach { (v, label) ->
+                    val on = v == use3d
+                    Text(
+                        label,
+                        style = MaterialTheme.typography.bodyMedium.copy(color = if (on) Color.White else C.Ink),
+                        modifier = Modifier
+                            .background(if (on) C.Navy else C.Sheet, CircleShape)
+                            .border(1.dp, if (on) C.Navy else C.Line, CircleShape)
+                            .clickable { use3d = v; p.use3d = v }
+                            .heightIn(min = 44.dp)
+                            .padding(horizontal = 18.dp, vertical = 11.dp),
+                    )
+                }
+            }
+            Hint("إن كان العالم ثلاثي الأبعاد بطيئاً على جهازك، اختر ثنائي الأبعاد.")
         }
         Spacer(Modifier.height(Margin))
         SectionCard("صوت رفيق") {

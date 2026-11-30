@@ -8,4 +8,5 @@ local.properties
 captures/
 *.keystore
 *.jks
+!app/dev-signing.jks
 app/src/main/res/font/readex_pro.ttf
