@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Rafiq" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/sky</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="sky">#FFBDEEF2</color>
+    <color name="blob">#FF5CC8EF</color>
+</resources>

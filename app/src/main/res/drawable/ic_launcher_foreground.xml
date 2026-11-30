@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rafiq blob, 260x226 artwork centred in the 108dp adaptive-icon safe zone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="30" android:translateY="33" android:scaleX="0.185" android:scaleY="0.185">
+        <path android:fillColor="#FF5CC8EF"
+            android:pathData="M58,190c-30,0 -46,-22 -40,-48 4,-17 16,-26 28,-29 -6,-30 14,-58 44,-60 12,-26 44,-38 70,-22 26,-8 54,10 58,38 26,6 38,32 30,56 10,14 6,38 -14,50 -8,10 -20,15 -34,15z" />
+        <path android:fillColor="#FF1B1D26" android:pathData="M95,108a9,11 0,1 0,18 0a9,11 0,1 0,-18 0z" />
+        <path android:fillColor="#FF1B1D26" android:pathData="M147,108a9,11 0,1 0,18 0a9,11 0,1 0,-18 0z" />
+        <path android:fillColor="#FF1B1D26" android:pathData="M116,138q14,14 28,0q-14,6 -28,0z" />
+    </group>
+</vector>
